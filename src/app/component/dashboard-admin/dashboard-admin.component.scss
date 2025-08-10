@@ -1,0 +1,285 @@
+.container {
+  width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pop-up {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  // background: #f0f2f5;
+  background-color: rgb(211, 207, 207);
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+}
+
+.pop-up h2 {
+  font-size: 20px;
+  color: #050505;
+  margin: 0 0 10px;
+}
+
+.pop-up mat-dialog-content {
+  font-size: 16px;
+  color: #606770;
+  margin-bottom: 20px;
+}
+
+.pop-up button {
+  border-radius: 6px;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pop-up .pop-no {
+  background-color: #e4e6eb;
+  color: #050505;
+}
+
+.pop-up .pop-no:hover {
+  background-color: #d2d3d6;
+}
+
+.pop-up .pop-yes {
+  background-color: #1877f2;
+  color: white;
+  margin-left: 10px;
+}
+
+.pop-up .pop-yes:hover {
+  background-color: #155db8;
+}
+
+.options {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.logout {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px;
+}
+
+.logout button {
+  border: none;
+  background-color: #333a56;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white;
+  transition: color 0.2s ease;
+}
+
+.logout button:hover {
+  color: #1877f2;
+}
+
+[nz-form] {
+  max-width: 600px;
+}
+
+.event-form button {
+  margin-left: 8px;
+}
+
+.event-form {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #f0f2f5;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+}
+
+.event-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.events {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 250px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.events h3 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.events p {
+  font-size: 1em;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.events p:last-child {
+  margin-bottom: 0;
+}
+
+.events:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.event-form .cross-button {
+  display: block;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 10px;
+  border: none;
+  background-color: #f0f2f5;
+  color: #050505;
+}
+
+.event-form .cross-button:hover {
+  color: red;
+}
+
+h2 {
+  display: block;
+}
+
+.load-spinner {
+  margin: auto;
+  width: 50px;
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+////////////////////////////////////////////
+.event-table {
+  width: 100%;
+  margin: 20px auto;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: #f4f4f4;
+}
+
+thead th {
+  padding: 10px;
+  font-weight: bold;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+}
+
+tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #1877f2;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #155db8;
+}
+
+//////
+.user-table {
+  width: 100%;
+  margin: 20px auto;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: #f4f4f4;
+}
+
+thead th {
+  padding: 10px;
+  font-weight: bold;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+}
+
+tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.load-spinner {
+  margin: auto;
+  width: 50px;
+}
+
+.data-select {
+  display: inline;
+  margin-left: 875px;
+  background-color: #333a56;
+}
+
+.data-container {
+  background-color: rgb(238, 235, 235);
+  border-radius: 5px;
+  padding: 2px 10px 2px 10px;
+}
+
+.top-selection {
+  display: inline;
+}
+
+:ng-deep mat-form-field-appearance-fill {
+  background-color: #333a56;
+}

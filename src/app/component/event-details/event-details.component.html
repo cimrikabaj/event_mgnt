@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="event-info">
+    <div class="event-details">
+      <h1>Event Details</h1>
+      <ng-container *ngIf="event; else noEvent">
+        <p><strong>Name:</strong> {{ event.eventName }}</p>
+        <p><strong>Date:</strong> {{ event.eventDate | date }}</p>
+
+        <p><strong>Type:</strong> {{ event.type }}</p>
+        <p><strong>Category:</strong> {{ event.category }}</p>
+        <p><strong>Venue:</strong> {{ event.eventVenue }}</p>
+        <p><strong>Description:</strong> {{ event.description }}</p>
+      </ng-container>
+      <ng-template #noEvent>
+        <p>No event data found.</p>
+      </ng-template>
+
+      <div class="user-selection" *ngIf="findRole(roles)">
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+          <div>
+            <label for="attendance"
+              >Are you interested in attending the event?</label
+            >
+            <input
+              type="checkbox"
+              id="yes"
+              formControlName="attendance"
+              value="yes"
+            />
+            Yes
+            <input
+              type="checkbox"
+              id="no"
+              formControlName="attendance"
+              value="no"
+            />
+            No
+          </div>
+
+          <div
+            *ngIf="
+              userForm.get('attendance')?.invalid &&
+              userForm.get('attendance')?.touched
+            "
+          >
+            <small class="error">Please select Yes or No</small>
+          </div>
+          <button type="submit" [disabled]="userForm.invalid">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-container">
+        <canvas id="MyChart">{{ chart }}</canvas>
+        <p>Number of People Attending the event</p>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="BarChart">{{ barChart }}</canvas>
+        <p>Gender ratio of People Attending the Event</p>
+      </div>
+    </div>
+  </div>
+</div>

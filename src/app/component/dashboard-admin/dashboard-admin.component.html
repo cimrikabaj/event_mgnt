@@ -1,0 +1,238 @@
+<div class="container">
+  <div class="logout">
+    <button (click)="openDialog()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </div>
+
+  <div class="pop-up" *ngIf="popup">
+    <h2 mat-dialog-title>Delete file</h2>
+    <mat-dialog-content> Would you like to Log Out? </mat-dialog-content>
+    <mat-dialog-actions class="options">
+      <button mat-button (click)="closeDialog()" class="pop-no">No</button>
+      <button mat-button (click)="onLogOut()" cdkFocusInitial class="pop-yes">
+        Ok
+      </button>
+    </mat-dialog-actions>
+  </div>
+
+  <div class="top-section">
+    <button (click)="openForm()" class="event-btn">+ Create Event</button>
+
+    <div class="event-form" *ngIf="fillForm">
+      <h1>Create Event</h1>
+      <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+        <nz-form-item>
+          <button (click)="close()" class="cross-button">
+            <mat-icon>close</mat-icon>
+          </button>
+          <nz-form-label [nzSpan]="7" nzRequired>Event Name</nz-form-label>
+          <nz-form-control
+            [nzSpan]="12"
+            nzHasFeedback
+            nzValidatingTip="Validating..."
+            [nzErrorTip]="userErrorTpl"
+          >
+            <input nz-input formControlName="eventName" />
+            <ng-template #userErrorTpl let-control>
+              @if (control.errors?.['required']) { Please input your username! }
+              @if (control.errors?.['duplicated']) { The username is redundant!
+              }
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSm]="8" [nzXs]="24" nzRequired
+            >Event Date</nz-form-label
+          >
+          <nz-form-control [nzSm]="16" [nzXs]="24">
+            <nz-date-picker formControlName="eventDate"></nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-label [nzSpan]="7" nzRequired>Event Venue</nz-form-label>
+          <nz-form-control
+            [nzSpan]="12"
+            nzHasFeedback
+            [nzErrorTip]="emailErrorTpl"
+          >
+            <input nz-input formControlName="eventVenue" type="text" />
+            <ng-template #emailErrorTpl let-control>
+              @if (control.errors?.['email']) { The input is not valid E-mail! }
+              @if (control.errors?.['required']) { Please input your E-mail! }
+            </ng-template>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5" nzFor="type" nzRequired>
+            Type
+          </nz-form-label>
+          <nz-form-control [nzSpan]="12" nzErrorTip="Please select your type!">
+            <nz-select
+              id="type"
+              formControlName="type"
+              nzPlaceHolder="Select a Type"
+            >
+              <nz-option nzValue="Conference" nzLabel="Conference"></nz-option>
+              <nz-option nzValue="Networking" nzLabel="Networking"></nz-option>
+              <nz-option nzValue="Exhibition" nzLabel="Exhibition"></nz-option>
+              <nz-option nzValue="Festival" nzLabel="Festival"></nz-option>
+              <nz-option nzValue="Workshop" nzLabel="Workshop"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="5" nzFor="category" nzRequired>
+            Category
+          </nz-form-label>
+          <nz-form-control
+            [nzSpan]="12"
+            nzErrorTip="Please select your Category!"
+          >
+            <nz-select
+              id="category"
+              formControlName="category"
+              nzPlaceHolder="Select a Category"
+            >
+              <nz-option nzValue="Technology" nzLabel="Technology"></nz-option>
+              <nz-option nzValue="Health" nzLabel="Health"></nz-option>
+              <nz-option nzValue="Business" nzLabel="Business"></nz-option>
+              <nz-option nzValue="Education" nzLabel="Education"></nz-option>
+              <nz-option
+                nzValue="Environment"
+                nzLabel="Environment"
+              ></nz-option>
+              <nz-option
+                nzValue="Entertainment"
+                nzLabel="Entertainment"
+              ></nz-option>
+              <nz-option nzValue="Marketing" nzLabel="Marketing"></nz-option>
+              <nz-option nzValue="Arts" nzLabel="Arts"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="7" nzRequired>Description</nz-form-label>
+          <nz-form-control
+            [nzSpan]="12"
+            nzHasFeedback
+            nzErrorTip="Please write description of the event!"
+          >
+            <nz-textarea-count [nzMaxCharacterCount]="2000">
+              <textarea
+                formControlName="description"
+                nz-input
+                rows="2"
+                placeholder="Please write description of the event"
+              ></textarea>
+            </nz-textarea-count>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-control [nzOffset]="7" [nzSpan]="12">
+            <button nz-button nzType="primary" [disabled]="!validateForm.valid">
+              Submit
+            </button>
+            <button nz-button (click)="resetForm($event)">Reset</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </div>
+
+    <div class="data-select">
+      <mat-form-field>
+        <mat-label>Data</mat-label>
+        <mat-select
+          [(ngModel)]="selectedOption"
+          (selectionChange)="onSelectionChange($event)"
+        >
+          <mat-option value="one">Event List</mat-option>
+          <mat-option value="two">User List</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div *ngIf="viewEvent">
+    <div
+      *ngIf="events.length > 0; else noEvents"
+      class="event-table"
+      class="data-container"
+    >
+      <table>
+        <thead class="head">
+          <tr>
+            <th>Event Name</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Venue</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of events">
+            <td>{{ event.eventName }}</td>
+            <td>{{ event.description }}</td>
+            <td>{{ event.type }}</td>
+            <td>{{ event.category }}</td>
+            <td>{{ event.eventVenue }}</td>
+            <td>{{ event.eventDate | date }}</td>
+            <td>
+              <button (click)="onEventButtonClick(event)">View Event</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noEvents>
+      <div class="load-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+    </ng-template>
+  </div>
+
+  <div *ngIf="viewUser">
+    <div
+      *ngIf="user.length > 0; else noUser"
+      class="user-table"
+      class="data-container"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Gender</th>
+            <th>ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let users of usersFromSubject">
+            <!-- <tr *ngFor="let users of user"> -->
+            <td>{{ users.firstName }}</td>
+            <td>{{ users.lastName }}</td>
+            <td>{{ users.email }}</td>
+            <td>{{ users.phoneNumber }}</td>
+            <td>{{ users.gender }}</td>
+            <td>{{ users.id }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noUser>
+      <div class="load-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+    </ng-template>
+  </div>
+</div>

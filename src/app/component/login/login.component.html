@@ -1,0 +1,69 @@
+<div class="form">
+  <form
+    nz-form
+    [formGroup]="validateForm"
+    class="login-form"
+    (ngSubmit)="submitForm()"
+  >
+    <h1>Login</h1>
+
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="emailErrorTpl">
+        <nz-input-group nzPrefixIcon="user">
+          <mat-icon>person</mat-icon>
+          <input
+            type="email"
+            nz-input
+            formControlName="email"
+            placeholder="Email"
+          />
+        </nz-input-group>
+      </nz-form-control>
+
+      <ng-template #emailErrorTpl>
+        <small
+          *ngIf="validateForm.controls['email']?.touched && submitted && validateForm.controls['email']?.errors?.['required']"
+        >
+          *Email is required
+        </small>
+        <small
+          *ngIf="validateForm.controls['email']?.touched && validateForm.controls['email']?.errors?.['email']"
+        >
+          *Please enter a valid email
+        </small>
+      </ng-template>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="passwordErrorTpl">
+        <nz-input-group nzPrefixIcon="lock">
+          <mat-icon>lock</mat-icon>
+          <input
+            type="password"
+            nz-input
+            formControlName="password"
+            placeholder="Password"
+          />
+        </nz-input-group>
+      </nz-form-control>
+      <ng-template #passwordErrorTpl>
+        <small
+          *ngIf="validateForm.controls['password']?.touched && submitted && validateForm.controls['password']?.errors?.['required']"
+        >
+          *Password is required
+        </small>
+      </ng-template>
+    </nz-form-item>
+
+    <button
+      nz-button
+      class="login-form-button login-form-margin"
+      [nzType]="'primary'"
+      [disabled]="!validateForm.valid"
+    >
+      Log in
+    </button>
+    OR
+    <a routerLink="/register">register now!</a>
+  </form>
+</div>

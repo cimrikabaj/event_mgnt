@@ -1,0 +1,166 @@
+<div class="register-form">
+  <h2>Register</h2>
+  <form nz-form [formGroup]="validateForm" (ngSubmit)="submitForm()">
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="firstName">
+        First Name
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="Please input your first name!"
+      >
+        <input nz-input formControlName="firstName" id="firstName" />
+        <ng-template #firstNameErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['firstName']?.errors?.['required']"
+          >
+            *First Name is required
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="lastName">
+        Last Name
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="Please input your last name!"
+      >
+        <input nz-input formControlName="lastName" id="lastName" />
+        <ng-template #lastNameErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['lastName']?.errors?.['required']"
+          >
+            *Last Name is required
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="username">
+        Username
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="Please input your username!"
+      >
+        <input nz-input formControlName="username" id="username" />
+        <ng-template #usernameErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['username']?.errors?.['required']"
+          >
+            *Username is required
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzRequired nzFor="email">
+        E-mail
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="The input is not valid E-mail!"
+      >
+        <input nz-input formControlName="email" id="email" />
+        <ng-template #emailErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['email']?.errors?.['required']"
+          >
+            *Email is required
+          </small>
+          <small
+            *ngIf="submitted && validateForm.controls['email']?.errors?.['email']"
+          >
+            *Please enter a valid email
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="password" nzRequired>
+        Password
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="Please input your password!"
+      >
+        <input
+          nz-input
+          type="password"
+          id="password"
+          formControlName="password"
+        />
+        <ng-template #passwordErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['password']?.errors?.['required']"
+          >
+            *Password is required
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="5" nzFor="gender" nzRequired
+        >Gender</nz-form-label
+      >
+      <nz-form-control [nzSpan]="12" nzErrorTip="Please select your type!">
+        <nz-select
+          id="gender"
+          formControlName="gender"
+          nzPlaceHolder="Select Gender"
+        >
+          <nz-option nzValue="male" nzLabel="male"></nz-option>
+          <nz-option nzValue="female" nzLabel="female"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24" nzFor="phoneNumber" nzRequired>
+        Phone Number
+      </nz-form-label>
+      <nz-form-control
+        [nzSm]="14"
+        [nzXs]="24"
+        nzErrorTip="Please input your phone number!"
+      >
+        <nz-input-group [nzAddOnBefore]="addOnBeforeTemplate">
+          <ng-template #addOnBeforeTemplate>
+            <nz-select formControlName="phoneNumberPrefix" class="phone-select">
+              <nz-option nzLabel="+977" nzValue="+977"></nz-option>
+              <nz-option nzLabel="+975" nzValue="+975"></nz-option>
+            </nz-select>
+          </ng-template>
+          <input formControlName="phoneNumber" id="phoneNumber" nz-input />
+        </nz-input-group>
+        <ng-template #phoneNumberErrorTpl>
+          <small
+            *ngIf="submitted && validateForm.controls['phoneNumber']?.errors?.['required']"
+          >
+            *Phone Number is required
+          </small>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-row class="register-area">
+      <nz-form-control [nzSpan]="14" [nzOffset]="6">
+        <button nz-button nzType="primary" [disabled]="!validateForm.valid">
+          Register
+        </button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

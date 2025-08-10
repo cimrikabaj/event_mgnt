@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="logout">
+    <a class="username">
+      <mat-icon>person</mat-icon> {{ user?.username | uppercase }}</a
+    >
+    <button>
+      <mat-icon class="notify">notifications</mat-icon>
+    </button>
+    <button mat-raised-button (click)="openDialog()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </div>
+
+  <div class="pop-up" *ngIf="popup">
+    <h2 mat-dialog-title>Delete file</h2>
+    <mat-dialog-content> Would you like to Log Out? </mat-dialog-content>
+    <mat-dialog-actions class="options">
+      <button mat-button (click)="closeDialog()" class="pop-no">No</button>
+      <button mat-button (click)="onLogOut()" cdkFocusInitial class="pop-yes">
+        Ok
+      </button>
+    </mat-dialog-actions>
+  </div>
+
+  <div>
+    <div *ngIf="events.length > 0; else noEvents" class="event-list">
+      <div *ngFor="let event of events" class="events">
+        <h3>{{ event.eventName }}</h3>
+        <p>{{ event.description }}</p>
+        <p>{{ event.type }}</p>
+        <p>{{ event.category }}</p>
+        <p>{{ event.eventVenue }}</p>
+        <p>{{ event.eventDate | date }}</p>
+        <button (click)="onEventButtonClick(event)">View Event</button>
+      </div>
+    </div>
+
+    <ng-template #noEvents>
+      <div class="load-spinner">
+        <mat-spinner></mat-spinner>
+      </div>
+    </ng-template>
+  </div>
+</div>
